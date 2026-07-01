@@ -28,15 +28,20 @@ INSERT INTO usuarios (
 CREATE TABLE pessoas (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
-    cpf VARCHAR(14) UNIQUE,
+    documento VARCHAR(20) UNIQUE,
     telefone VARCHAR(20),
     email VARCHAR(100),
+    curso VARCHAR(100),
+    periodo VARCHAR(50),
+    observacoes TEXT,
+    status ENUM('ativo', 'inativo') DEFAULT 'ativo',
     criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 -- Tabela de tipos de atendimento
 CREATE TABLE tipos_atendimentos (
     id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
     descricao VARCHAR(100) NOT NULL,
     status ENUM('ativo', 'inativo') DEFAULT 'ativo',
     criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -44,13 +49,14 @@ CREATE TABLE tipos_atendimentos (
 
 -- Registros iniciais dos tipos de atendimento
 INSERT INTO tipos_atendimentos (
+    nome,
     descricao
 ) VALUES
-    ('Orientação Acadêmica'),
-    ('Suporte Técnico'),
-    ('Atendimento Financeiro'),
-    ('Secretaria'),
-    ('Outros');
+    ('Orientação Acadêmica', 'Orientação Acadêmica'),
+    ('Suporte Técnico', 'Suporte Técnico'),
+    ('Atendimento Financeiro', 'Atendimento Financeiro'),
+    ('Secretaria', 'Secretaria'),
+    ('Outros', 'Outros');
 
 -- Tabela de atendimentos
 CREATE TABLE atendimentos (
@@ -60,12 +66,13 @@ CREATE TABLE atendimentos (
     usuario_id INT NOT NULL,
     descricao TEXT,
     data_atendimento DATETIME DEFAULT CURRENT_TIMESTAMP,
+    horario_atendimento TIME,
     status ENUM(
         'aberto',
         'em_andamento',
-        'finalizado',
-        'cancelado'
+        'concluido'
     ) DEFAULT 'aberto',
+    observacao_final TEXT,
     criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT fk_atendimento_pessoa

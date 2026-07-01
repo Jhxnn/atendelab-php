@@ -1,5 +1,5 @@
 window.AtendeLabApi = (() => {
-    const baseUrl = '/atendelab/public/';
+    const baseUrl = '/atendelab-php/atendelab/public/';
 
     async function request(controller, action, { method = 'GET', query = {}, body = null } = {}) {
         const params = new URLSearchParams({ controller, action, ...query });

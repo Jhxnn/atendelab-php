@@ -1,2 +1,2 @@
 <?php
-$baseUrl = '/atendelab/public/';
+$baseUrl = '/atendelab-php/atendelab/public/';
